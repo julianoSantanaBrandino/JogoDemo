@@ -30,6 +30,10 @@ class Menu:
                            text_center_pos=((WIN_WIDTH / 2), 70))
             self.menu_text(text_size=50, text="Fly", text_color=COLOR_ORANGE,
                            text_center_pos=((WIN_WIDTH / 2), 120))
+            self.menu_text(text_size=10, text="juliano Santana", text_color=COLOR_BLACK,
+                           text_center_pos=(500, 20))
+            self.menu_text(text_size=10, text="RU:4181224", text_color=COLOR_BLACK,
+                           text_center_pos=(500, 30))
 
             for i in range(len(MENU_OPTION)):
                 if i == menu_option:
@@ -51,8 +55,8 @@ class Menu:
 
                 # if movimentar o menu com seta para baixo
                 if event.type == pygame.KEYDOWN:
-                    if event.key ==  pygame.K_DOWN:
-                        if menu_option < len(MENU_OPTION)-1:
+                    if event.key == pygame.K_DOWN:
+                        if menu_option < len(MENU_OPTION) - 1:
                             menu_option += 1
                         else:
                             menu_option = 0
@@ -65,9 +69,6 @@ class Menu:
                     # Evento tecla enter
                     if event.key == pygame.K_RETURN:
                         return MENU_OPTION[menu_option]
-
-
-
 
     # Função de fontes para o menu
 

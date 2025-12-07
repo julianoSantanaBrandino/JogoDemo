@@ -7,7 +7,8 @@ import pygame
 from pygame import Surface, Rect
 from code.player import Player
 from pygame.font import Font
-
+from code.gameover import GameOver
+from code.vitoria import Vitoria1, Vitoria2, Empate
 from code.const import WIN_HEIGHT, COLOR_WHITE, MENU_OPTION, EVENT_ENEMY, SPAWN_TIME, COLOR_GREEN, COLOR_CYAN, \
     EVENT_TIMEOUT, TIMEOUT_STEP, TIMEOUT_LEVEL
 from code.enemy import Enemy
@@ -50,7 +51,7 @@ class Level:
                     shoot = ent.shoot()
                     if shoot is not None:
                         self.entity_list.extend(shoot)
-                if ent.name == "Player1" :
+                if ent.name == "Player1":
                     self.level_text(text_size=14, text=f"Player1 - health: {ent.health} | Score: {ent.score}",
                                     text_color=COLOR_GREEN,
                                     text_pos=(10, 25))
@@ -58,7 +59,6 @@ class Level:
                     self.level_text(text_size=14, text=f"Player2 - health: {ent.health} | Score: {ent.score}",
                                     text_color=COLOR_CYAN,
                                     text_pos=(10, 45))
-
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -82,9 +82,23 @@ class Level:
                 for ent in self.entity_list:
                     if isinstance(ent, Player):
                         found_player = True
-                if not found_player:
-                    return False
 
+                if self.game_mode == MENU_OPTION[2]:
+
+                    if len([ent for ent in self.entity_list if isinstance(ent, Player)]) < 2:
+
+                        if any(ent.name == "Player1" for ent in self.entity_list):
+                            Vitoria1(self.window, "Player 1 Venceu!").run()
+                        elif any(ent.name == "Player2" for ent in self.entity_list):
+                            Vitoria2(self.window, "Player 2 Venceu!").run()
+                        else:
+                            Empate(self.window, "Empate!").run()
+
+                        return False
+                if not found_player:
+                    game_over = GameOver(self.window)
+                    game_over.run()
+                    return False
             # print Text
             # self.level_text(text_size=14, text=f"{self.name} - Timeout: {self.timeout / 100 :.1f}s",
             #                text_color=COLOR_WHITE, text_pos=(10, 5))

@@ -1,3 +1,6 @@
+from pygame import Surface, Rect
+from pygame.font import Font
+
 from code.const import WIN_WIDTH
 from code.enemy import Enemy
 from code.entity import Entity
@@ -64,3 +67,5 @@ class EntityMediator:
                 if isinstance(ent, Enemy):
                     EntityMediator.__give_score(ent, entity_list)
                 entity_list.remove(ent)
+
+

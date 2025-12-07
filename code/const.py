@@ -20,7 +20,7 @@ CONTROL = {
     "Mover para Baixo - Seta para baixo"
     "Mover para direita - Seta para direita"
     "Mover para esquerda - Seta para esquerda"
-    
+
     "Comandos player 2"
     "Atirar - Tecla Contron"
     "Mover para cima - Tecla W"
@@ -144,8 +144,25 @@ TIMEOUT_STEP = 100
 TIMEOUT_LEVEL = 40000
 
 # s
-SPAWN_TIME = 500
+SPAWN_TIME = 400
 
 # w
 WIN_WIDTH = 576
 WIN_HEIGHT = 324
+
+# s
+SCORE_POS = {"Title": (WIN_WIDTH / 3, 50),
+              "EnterName": (WIN_WIDTH / 3, 80),
+              "Label": (WIN_WIDTH / 3, 90),
+              "Name": (WIN_WIDTH / 3, 110),
+              0: (WIN_WIDTH / 3, 110),
+              1: (WIN_WIDTH / 3, 130),
+              2: (WIN_WIDTH / 3, 150),
+              3: (WIN_WIDTH / 3, 170),
+              4: (WIN_WIDTH / 3, 190),
+              5: (WIN_WIDTH / 3, 210),
+              6: (WIN_WIDTH / 3, 230),
+              7: (WIN_WIDTH / 3, 250),
+              8: (WIN_WIDTH / 3, 270),
+              9: (WIN_WIDTH / 3, 290),
+              }
