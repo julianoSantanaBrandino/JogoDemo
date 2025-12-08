@@ -66,8 +66,8 @@ ENTITY_DAMAGE = {
     "Player2": 1,
     "Player1shoot": 10,
     "Player2shoot": 20,
-    "Enemy1": 1,
-    "Enemy2": 1,
+    "Enemy1": 15,
+    "Enemy2": 20,
 
 }
 ENTITY_SCORE = {
